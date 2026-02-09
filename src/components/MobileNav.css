@@ -1,0 +1,139 @@
+/* ==========================================
+   MOBILE NAV OVERLAY
+   ========================================== */
+
+.mobile-nav__overlay {
+  /* 🎓 Cover entire viewport */
+  position: fixed;
+  inset: 0; /* 🎓 Shorthand for top: 0, right: 0, bottom: 0, left: 0 */
+  
+  /* 🎓 Dark semi-transparent background */
+  background-color: var(--color-bg-overlay);
+  
+  /* 🎓 Above header content */
+  z-index: 998;
+  
+  /* 🎓 Fade in using transition (cleaner than @keyframes for simple fade) */
+  opacity: 0;
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+/* 🎓 Simple fade animation */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ==========================================
+   MOBILE NAV PANEL
+   ========================================== */
+
+.mobile-nav {
+  /* 🎓 Fixed positioning - stays in place while scrolling */
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  
+  /* 🎓 Width - modern min() function for responsive sizing */
+  width: min(280px, 80vw); /* Max 280px or 80% of viewport width */
+  
+  /* 🎓 White background */
+  background-color: var(--color-bg-primary);
+  
+  /* 🎓 Shadow for depth */
+  box-shadow: var(--shadow-lg);
+  
+  /* 🎓 Above overlay */
+  z-index: 999;
+  
+  /* 🎓 Hidden state - off-screen to the left */
+  transform: translateX(-100%);
+  
+  /* 🎓 Smooth slide animation - transition handles both open AND close */
+  transition: transform var(--transition-normal);
+  
+  /* 🎓 Hardware acceleration for smoother animation */
+  will-change: transform;
+}
+
+/* 🎓 Open state - slide to normal position */
+.mobile-nav--open {
+  transform: translateX(0);
+}
+
+
+/* ==========================================
+   MOBILE NAV CONTENT
+   ========================================== */
+
+.mobile-nav__content {
+  /* 🎓 Full height with vertical layout */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  
+  /* 🎓 Padding from Figma design */
+  padding: var(--spacing-lg); /* 24px */
+  
+  /* 🎓 Allow scrolling if content is too tall */
+  overflow-y: auto;
+}
+
+
+/* ==========================================
+   CLOSE BUTTON (inside mobile nav)
+   ========================================== */
+
+.mobile-nav__close-btn {
+  /* 🎓 Position in top-right corner */
+  align-self: flex-end;
+  margin-bottom: var(--spacing-lg); /* 24px space below */
+  
+  /* 🎓 Button styling */
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  
+  /* 🎓 Center icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* 🎓 Smooth transitions */
+  transition: opacity var(--transition-fast);
+}
+
+.mobile-nav__close-btn img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.mobile-nav__close-btn:hover {
+  opacity: 0.7;
+}
+
+.mobile-nav__close-btn:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================
+   RESPONSIVE: Only show on mobile/tablet
+   ========================================== */
+
+@media (min-width: 764px) {
+  /* 🎓 Hide entire mobile nav system on desktop */
+  .mobile-nav,
+  .mobile-nav__overlay {
+    display: none;
+  }
+}

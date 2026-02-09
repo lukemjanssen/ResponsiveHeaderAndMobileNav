@@ -1,0 +1,106 @@
+.header {
+    display: flex;
+    align-items: center;
+    /* 🎓 Removed justify-content: space-between */
+    padding: 16px clamp(0px, 6vw, 112px) 0px;
+    column-gap: clamp(16px, 6vw, 103px);
+}
+
+.header__nav {
+    /* 🎓 Space between logo and nav links */
+    margin-left: var(--spacing-lg); /* 24px */
+}
+
+.header__cart {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color var(--transition-fast);
+    
+    /* Center the icon inside button */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header__cart img {
+    /* Icon should be 24x24px according to Figma */
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.header__cart:hover {
+    opacity: 0.7;
+}
+
+.header__cart:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+}
+
+.header__menu-btn {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color var(--transition-fast);
+
+
+    /* Center the icon inside button */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header__menu-btn img {
+    /* Icon should be 24x24px according to Figma */
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.header__menu-btn:hover {
+    opacity: 0.7;
+}
+
+.header__menu-btn:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+}   
+
+/* ==========================================
+   RESPONSIVE LAYOUT - Mobile-First Approach
+   ========================================== */
+
+/* 🎓 BASE STYLES (Mobile/Tablet - No media query needed) */
+.header__menu-btn {
+    display: flex; /* Show menu button on mobile */
+    margin-left: auto; /* Push menu button (and cart) to the right */
+}
+
+.header__nav {
+    display: none; /* Hide desktop nav on mobile */
+}
+
+/* 🎓 DESKTOP OVERRIDES (≥1024px) */
+@media (min-width: 1024px) {
+    .header__menu-btn {
+        display: none; /* Hide menu button on desktop */
+    }
+    
+    .header__nav {
+        display: flex; /* Show desktop nav */
+    }
+    
+    .header__cart {
+        margin-left: auto; /* Push cart to right on desktop */
+    }
+}

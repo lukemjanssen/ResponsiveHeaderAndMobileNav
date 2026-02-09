@@ -1,0 +1,27 @@
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    padding: 0.5rem 1rem;
+    margin-right: auto;
+}
+
+.nav-links__list {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+
+@media (max-width: 1024px) {
+    .nav-links__list {
+        display: none;
+    }
+
+    .nav-links__list.nav-links__list--mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+}

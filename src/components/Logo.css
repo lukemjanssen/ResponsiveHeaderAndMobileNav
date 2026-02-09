@@ -1,0 +1,57 @@
+/* Logo component styles - using global CSS variables from index.css */
+
+.logo {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+  transition: opacity var(--transition-fast);
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.logo__wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 105px;
+  height: 32px;
+}
+
+.logo__mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo__icon {
+  width: 28px;
+  height: 21px;
+  display: block;
+}
+
+.logo__text {
+  position: absolute;
+  left: 36px;
+  top: 4px;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  line-height: 24px;
+  letter-spacing: -0.96px;
+  color: var(--color-text-primary);
+}
